@@ -1,0 +1,136 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import fondo from '../assets/fondo-reloj.png';
+
+const bg = await getImage({ src: fondo, format: 'webp', quality: 80 });
+const bgUrl = `url("${bg.src}")`;
+---
+
+<Base
+  title="Juan Carlos Galindo – Periodista y diseñador WordPress"
+  description="Juan Carlos Galindo, periodista y diseñador web en Barcelona."
+>
+  <link rel="preload" as="image" href={bg.src} type="image/webp" slot="head" />
+  <main class="hero" style={`--hero-bg: ${bgUrl}`}>
+    <div class="hero__col">
+      <section class="cta" aria-labelledby="cta-title">
+        <h1 id="cta-title" class="cta__title">Juan Carlos Galindo</h1>
+        <p class="cta__description">Periodista y diseñador web en Barcelona</p>
+        <div>
+          <a
+            class="cta__button"
+            href="https://gocomunicacio.com/contacto/"
+            target="_blank"
+            rel="noopener"
+          >
+            Contacto
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    padding: 40px 0 0;
+    background-color: #0d0e12;
+    background-image: var(--hero-bg);
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .hero__col {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 51% 0 6%;
+  }
+
+  .cta {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    min-height: 293px;
+    padding: 35px;
+    text-align: center;
+    background-color: rgb(15 15 15 / 0.68);
+    border: 1px solid #fff;
+  }
+
+  .cta > * {
+    width: 100%;
+    margin: 0;
+  }
+  .cta > *:not(:last-child) {
+    margin-bottom: 15px;
+  }
+
+  .cta__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .cta__description {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .cta__button {
+    display: inline-block;
+    width: auto;
+    margin-inline: auto;
+    padding: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    background: transparent;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    transition: color 0.3s, background-color 0.3s;
+  }
+  .cta__button:hover,
+  .cta__button:focus-visible {
+    color: #000;
+    background-color: #fff;
+  }
+  .cta__button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1024px) {
+    .hero {
+      padding: 0 50px 100px;
+    }
+    .cta {
+      max-width: 323px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      padding: 70px 30px 140px;
+      background-position: top right;
+      background-size: auto;
+    }
+    .hero__col {
+      padding: 0;
+    }
+    .cta__title {
+      font-size: 28px;
+    }
+    .cta__description {
+      font-size: 19px;
+    }
+  }
+</style>
